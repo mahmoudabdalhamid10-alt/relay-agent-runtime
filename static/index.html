@@ -117,8 +117,9 @@ async function show(){
     <div class="kv"><span>tokens <b>${run.spent_tokens}</b> / ${run.budget_tokens}</span>
       <span>steps <b>${steps.filter(s=>s.status==='done').length}</b> / ${steps.length}</span>
       <span>created <b>${new Date(run.created_at*1000).toLocaleTimeString()}</b></span></div>
-    ${run.question?`<div class="q">Needs a human: ${esc(run.question)}</div>
+    ${(run.question&&run.status==='awaiting_human')?`<div class="q">Needs a human: ${esc(run.question)}</div>
       <div class="answer"><input id="ans" placeholder="Your decision..."><button class="btn primary" id="sendans">Send and resume</button></div>`:''}
+    ${(run.question&&run.status!=='awaiting_human')?`<div class="sub" style="margin-top:8px">Escalated earlier: ${esc(run.question)}</div>`:''}
     ${run.error?`<div class="q" style="background:#2a1215;border-color:#5d1a1f;color:#ffb3b8">${esc(run.error)}</div>`:''}
   </div>
   <div class="card"><h2>Steps</h2><table><thead><tr><th>#</th><th>Step</th><th>Kind</th><th>Status</th><th>Attempts</th><th>Output</th></tr></thead><tbody>
