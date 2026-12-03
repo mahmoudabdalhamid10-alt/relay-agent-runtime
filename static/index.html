@@ -22,7 +22,7 @@
   aside{border-right:1px solid var(--line);background:var(--panel);padding:14px;overflow:auto}
   .field{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
   label{font-size:12px;color:var(--dim)}
-  textarea,input{background:var(--bg);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:9px;font:inherit;resize:vertical}
+  textarea,input{box-sizing:border-box;width:100%;min-width:0;background:var(--bg);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:9px;font:inherit;resize:vertical}
   textarea:focus,input:focus{outline:none;border-color:var(--accent)}
   .runitem{padding:9px 10px;border:1px solid transparent;border-radius:9px;cursor:pointer;margin-bottom:6px;background:var(--panel2)}
   .runitem:hover{border-color:#313a4d}
@@ -55,7 +55,7 @@
   .ev.escalated .ty{color:var(--warn)} .ev.tool_result .ty{color:#79c0ff}
   .ev.run_finished .ty{color:var(--ok)} .ev.human_decision .ty{color:#ffa657}
   .answer{display:flex;gap:8px;margin-top:10px}
-  .answer input{flex:1}
+  .answer input{flex:1;width:auto}
   .q{background:#1d1a10;border:1px solid #4a3a12;color:#f0d99a;padding:10px 12px;border-radius:9px;font-size:13px;margin:8px 0}
   .out{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:12.5px;white-space:pre-wrap;max-height:220px;overflow:auto;color:#c9d1d9}
   .empty{color:var(--dim);padding:40px;text-align:center}

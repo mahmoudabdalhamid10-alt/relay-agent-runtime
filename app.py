@@ -56,6 +56,36 @@ def _background(run_id: str, answer: str | None = None) -> None:
     threading.Thread(target=work, daemon=True).start()
 
 
+def _seed_demo() -> None:
+    """Fill an empty database with a worked example so the first screen is never blank.
+
+    Runs the same story as scripts/demo.py: a flaky tool exhausts its retries, the run
+    escalates, a human answer resumes it, and a replay confirms it is deterministic.
+    These are real runs through the real engine, labelled as a demo in the goal text.
+    """
+    try:
+        if store.list_runs(1) or os.environ.get("RELAY_NO_SEED"):
+            return
+        ok = store.create_run(
+            "Demo 1: fetch https://example.com and write one sentence describing the page.",
+            budget_tokens=30000, max_steps=6)
+        engine.run(ok)
+        rid = store.create_run(
+            "Demo 2: fetch https://example.com with flaky_fetch using fail_times 9, then write "
+            "one sentence describing the page.", budget_tokens=30000, max_steps=6)
+        run = engine.run(rid)
+        if run.get("status") == "awaiting_human":
+            engine.resume(rid, "Skip that fetch, write the sentence from what you already know.")
+        engine.replay(rid)
+    except Exception as e:  # seeding must never stop the app from starting
+        print(f"seed skipped: {type(e).__name__}: {e}")
+
+
+@app.on_event("startup")
+def _startup() -> None:
+    threading.Thread(target=_seed_demo, daemon=True).start()
+
+
 @app.get("/healthz")
 def healthz():
     return {"ok": True, "runs": len(store.list_runs(200))}
